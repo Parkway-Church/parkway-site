@@ -17,8 +17,8 @@
  */
 
 export const bloggerConfig = {
-    // Replace with your actual API Key
-    apiKey: 'AIzaSyDYnP7mrO7z836Ann_b6yzddc97RlI4nsM',
+    // Configured via VITE_GOOGLE_BLOGGER_API_KEY in .env
+    apiKey: import.meta.env.VITE_GOOGLE_BLOGGER_API_KEY || '',
 
     // Replace with your actual Blog ID
     blogId: '6059657117066572923',

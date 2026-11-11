@@ -9,7 +9,7 @@ export interface CalendarEvent {
     date: string; // Formatted date string for display
     description: string;
     image: string;
-    link: string; // The "Add to Calendar" link
+    link: string; // The "Add to Calendar" or registration link
     buttonText: string;
 }
 
@@ -25,6 +25,50 @@ export interface GrapeBannerEvent {
     buttonText?: string;
 }
 
+interface GoogleCalendarApiEvent {
+    id: string;
+    summary?: string;
+    description?: string;
+    location?: string;
+    start: {
+        date?: string;
+        dateTime?: string;
+    };
+    end?: {
+        date?: string;
+        dateTime?: string;
+    };
+}
+
+/**
+ * Validates that a dynamically extracted URL uses a safe HTTP/HTTPS scheme.
+ * Prevents javascript: or data: URI injection from external calendar descriptions.
+ */
+export const sanitizeExternalUrl = (rawUrl: string | null | undefined): string | null => {
+    if (!rawUrl) return null;
+    try {
+        const parsed = new URL(rawUrl.trim());
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+        }
+        return null;
+    } catch {
+        return null;
+    }
+};
+
+/**
+ * Safely strips HTML tags without executing scripts or triggering inline event handlers.
+ */
+const stripHtml = (html: string): string => {
+    if (!html) return '';
+    if (typeof DOMParser !== 'undefined') {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || '').trim();
+    }
+    return html.replace(/<[^>]*>?/gm, '').trim();
+};
+
 /**
  * Helper to extract registration link from event description HTML.
  */
@@ -37,10 +81,13 @@ export const extractRegistrationLink = (descriptionHtml: string): string | null 
     let match;
 
     while ((match = anchorRegex.exec(descriptionHtml)) !== null) {
-        links.push({
-            href: match[1],
-            text: match[2].replace(/<[^>]*>/g, '').trim() // strip inner tags if any
-        });
+        const safeHref = sanitizeExternalUrl(match[1]);
+        if (safeHref) {
+            links.push({
+                href: safeHref,
+                text: stripHtml(match[2])
+            });
+        }
     }
 
     // 1. Look for anchor tag whose visible text contains 'register' or 'registration' (case-insensitive)
@@ -71,16 +118,19 @@ export const extractRegistrationLink = (descriptionHtml: string): string | null 
         // Find the first <a> tag href in the text after "registration" or "register"
         const firstLinkAfter = afterText.match(/<a\s+[^>]*href=["']([^"']+)["']/i);
         if (firstLinkAfter && firstLinkAfter[1]) {
-            return firstLinkAfter[1];
+            const safeLink = sanitizeExternalUrl(firstLinkAfter[1]);
+            if (safeLink) return safeLink;
         }
 
         // If no <a> tag after it, look for a plain URL (http/https) in the text after it
         const firstUrlAfter = afterText.match(/https?:\/\/[^\s<"']+/i);
         if (firstUrlAfter && firstUrlAfter[0]) {
-            const url = firstUrlAfter[0];
-            const isImage = /\.(jpg|jpeg|png|gif|webp|avif|svg)(\?.*)?$/i.test(url);
-            if (!isImage) {
-                return url;
+            const safeUrl = sanitizeExternalUrl(firstUrlAfter[0]);
+            if (safeUrl) {
+                const isImage = /\.(jpg|jpeg|png|gif|webp|avif|svg)(\?.*)?$/i.test(safeUrl);
+                if (!isImage) {
+                    return safeUrl;
+                }
             }
         }
     }
@@ -124,10 +174,11 @@ export const fetchUpcomingEvents = async (maxResults: number = 3, targetCalendar
         }
 
         const data = await response.json();
-        const events = data.items || [];
+        const events: GoogleCalendarApiEvent[] = data.items || [];
 
-        return events.map((event: any): CalendarEvent => {
-            const startDateTime = event.start.dateTime || event.start.date;
+        return events.map((event): CalendarEvent => {
+            const summary = event.summary || 'Untitled Event';
+            const startDateTime = event.start.dateTime || event.start.date || new Date().toISOString();
             const endDateTime = event.end?.dateTime || event.end?.date;
             
             let formattedDate = '';
@@ -153,17 +204,17 @@ export const fetchUpcomingEvents = async (maxResults: number = 3, targetCalendar
             // Extract the first image from the HTML description, if it exists
             const descriptionHtml = event.description || '';
             const imgMatch = descriptionHtml.match(/<img[^>]+src="([^">]+)"/);
-            const htmlImageUrl = (imgMatch && imgMatch[1]) ? imgMatch[1] : null;
+            const htmlImageUrl = sanitizeExternalUrl(imgMatch?.[1]);
 
-            const imageUrl = getEventImage(event.summary, htmlImageUrl);
+            const imageUrl = getEventImage(summary, htmlImageUrl);
 
-            const cleanDescription = descriptionHtml.replace(/<[^>]*>?/gm, '').trim();
+            const cleanDescription = stripHtml(descriptionHtml);
             const truncatedDesc = cleanDescription.length > 150 
                 ? cleanDescription.substring(0, 150) + '...' 
                 : cleanDescription;
 
             const googleCalendarLink = generateGoogleCalendarLink({
-                title: event.summary,
+                title: summary,
                 description: descriptionHtml,
                 startDate: startDateTime,
                 endDate: endDateTime,
@@ -174,7 +225,7 @@ export const fetchUpcomingEvents = async (maxResults: number = 3, targetCalendar
 
             return {
                 id: event.id,
-                title: event.summary,
+                title: summary,
                 date: formattedDate,
                 description: truncatedDesc,
                 image: imageUrl,
@@ -190,25 +241,26 @@ export const fetchUpcomingEvents = async (maxResults: number = 3, targetCalendar
 
 const SPECIAL_EVENT_LABEL = 'special event';
 
-const isSpecialEvent = (e: any): boolean => {
+const isSpecialEvent = (e: GoogleCalendarApiEvent): boolean => {
     const titleMatch = (e.summary || '').toLowerCase().includes(SPECIAL_EVENT_LABEL);
-    const descMatch = (e.description || '').replace(/<[^>]*>/g, '').toLowerCase().includes(SPECIAL_EVENT_LABEL);
+    const descMatch = stripHtml(e.description || '').toLowerCase().includes(SPECIAL_EVENT_LABEL);
     return titleMatch || descMatch;
 };
 
-const transformToGrapeBannerEvent = (e: any): GrapeBannerEvent => {
-    const startRaw = e.start.dateTime || e.start.date;
+const transformToGrapeBannerEvent = (e: GoogleCalendarApiEvent): GrapeBannerEvent => {
+    const summary = e.summary || 'Special Event';
+    const startRaw = e.start.dateTime || e.start.date || new Date().toISOString();
     const endRaw = e.end?.dateTime || e.end?.date;
     const isAllDay = !e.start.dateTime;
 
     let dateDisplay = '';
     let timeDisplay = 'All Day';
 
-    if (isAllDay) {
+    if (isAllDay && e.start.date) {
         const [year, month, day] = e.start.date.split('-');
         const d = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
         dateDisplay = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
-    } else {
+    } else if (e.start.dateTime) {
         const d = new Date(e.start.dateTime);
         dateDisplay = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
         timeDisplay = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
@@ -216,16 +268,16 @@ const transformToGrapeBannerEvent = (e: any): GrapeBannerEvent => {
 
     const descHtml = e.description || '';
     const imgMatch = descHtml.match(/<img[^>]+src="([^">]+)"/);
-    const image = getEventImage(e.summary, imgMatch?.[1] ?? null);
-    const cleanDesc = descHtml.replace(/<[^>]*>?/gm, '').trim();
+    const image = getEventImage(summary, sanitizeExternalUrl(imgMatch?.[1]));
+    const cleanDesc = stripHtml(descHtml);
     const description = cleanDesc.length > 300 ? cleanDesc.substring(0, 300) + '...' : cleanDesc;
-    const googleCalendarLink = generateGoogleCalendarLink({ title: e.summary, description: descHtml, startDate: startRaw, endDate: endRaw, location: e.location });
+    const googleCalendarLink = generateGoogleCalendarLink({ title: summary, description: descHtml, startDate: startRaw, endDate: endRaw, location: e.location });
 
     const registrationLink = extractRegistrationLink(descHtml);
 
     return { 
         id: e.id, 
-        title: e.summary, 
+        title: summary, 
         date: dateDisplay, 
         time: timeDisplay, 
         description, 
@@ -236,7 +288,7 @@ const transformToGrapeBannerEvent = (e: any): GrapeBannerEvent => {
     };
 };
 
-const fetchSpecialEventsRaw = async (targetCalendarId?: string): Promise<any[]> => {
+const fetchSpecialEventsRaw = async (targetCalendarId?: string): Promise<GoogleCalendarApiEvent[]> => {
     const apiKey = import.meta.env.VITE_GOOGLE_CALENDAR_API_KEY;
     if (!apiKey) return [];
     const activeCalendarId = targetCalendarId || calendarConfig.calendarId;
@@ -246,7 +298,8 @@ const fetchSpecialEventsRaw = async (targetCalendarId?: string): Promise<any[]> 
         const response = await fetch(url);
         if (!response.ok) return [];
         const data = await response.json();
-        return (data.items || []).filter(isSpecialEvent);
+        const items: GoogleCalendarApiEvent[] = data.items || [];
+        return items.filter(isSpecialEvent);
     } catch {
         return [];
     }

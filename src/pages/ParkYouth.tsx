@@ -61,11 +61,11 @@ const ParkYouth: React.FC = () => {
                     });
                     setEvents(updatedEvents);
                 } else {
-                    setEvents(staticEvents.slice(0, 3) as any);
+                    setEvents(staticEvents.slice(0, 3));
                 }
             } catch (error) {
                 console.error('Error loading youth events:', error);
-                setEvents(staticEvents.slice(0, 3) as any);
+                setEvents(staticEvents.slice(0, 3));
             } finally {
                 setLoading(false);
             }

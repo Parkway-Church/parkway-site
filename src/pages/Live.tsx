@@ -32,7 +32,7 @@ const Live = () => {
                         </div>
                         <div className="mt-6 text-center">
                             <p className="text-sm text-gray-500">
-                                Having trouble viewing? <a href="#" className="text-brand-red hover:underline">Watch directly on YouTube</a>
+                                Having trouble viewing? <a href="https://www.youtube.com/@ParkwayChristianChurch/live" target="_blank" rel="noopener noreferrer" className="text-brand-red hover:underline">Watch directly on YouTube</a>
                             </p>
                         </div>
                     </div>

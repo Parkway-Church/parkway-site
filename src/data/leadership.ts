@@ -49,10 +49,10 @@ export const leadershipData: Leader[] = [
     },
     {
         id: '6',
-        name: "Ivan Villota",
-        role: "Sound Engineer",
-        bio: "Ivan Villota joined the Parkway team as our sound tech in May 2024 and has been a wonderful addition to the Parkway family. He brings a growing knowledge of audio equipment and sound systems, along with a strong attention to detail and a heart to serve. Ivan works faithfully behind the scenes to ensure that each service flows smoothly, helping create an environment where people can clearly hear the message and fully engage in worship. Whether working independently or alongside the team, he approaches every opportunity with excellence, reliability, and a genuine desire to honor God through what he does.",
-        imageUrl: "/images/leadership/Ivan.jpg",
+        name: "Sam Castro",
+        role: "Media Production Manager",
+        bio: "With over two decades of experience in live event production, audiovisual systems, and cinema, Samuel Castro brings a heart for excellence and worship to our production team. As the founder of Voxel Frame Media and a seasoned visual storyteller, Sam specializes in translating technical precision into meaningful, distraction-free worship environments. Whether designing complex stage visual flows, optimizing broadcast video systems, or crafting intentional cinematic moments, his goal is simple: using creative and technical craft to serve the local church and amplify the message of hope.",
+        imageUrl: "/images/leadership/Sam.jpg",
         imagePosition: "object-top"
     }
 ];

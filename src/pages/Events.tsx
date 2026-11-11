@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { calendarConfig } from '../config/calendar';
 import { mainEvents as staticEvents } from '../data/mainEvents';
+import type { YouthEvent } from '../data/youthEvents';
 import { Link } from 'react-router-dom';
 import { fetchUpcomingEvents, fetchSpecialEvent } from '../services/calendarService';
 import type { CalendarEvent, GrapeBannerEvent } from '../services/calendarService';
@@ -14,7 +15,7 @@ const Events = () => {
     const endDate = `${currentYear + 2}0101`; // Two years forward
     const datesParam = `&dates=${startDate}/${endDate}`;
 
-    const [events, setEvents] = useState<CalendarEvent[] | any[]>([]);
+    const [events, setEvents] = useState<(CalendarEvent | YouthEvent)[]>([]);
     const [loading, setLoading] = useState(true);
     const [grapeEvent, setGrapeEvent] = useState<GrapeBannerEvent | null>(null);
 
@@ -105,7 +106,7 @@ const Events = () => {
                                             {event.date}
                                         </div>
                                         <img
-                                            src={event.image || event.imageUrl}
+                                            src={event.image}
                                             alt={event.title}
                                             className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
                                         />
