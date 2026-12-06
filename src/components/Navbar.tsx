@@ -13,7 +13,7 @@ const Navbar: React.FC = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState<string | null>(null);
 
-    const lightPages = ['/leadership', '/elders', '/kids', '/journeyland', '/kids-visit', '/mission', '/faith', '/volunteers', '/groups', '/events', '/upcoming-events'];
+    const lightPages = ['/leadership', '/elders', '/kids', '/journeyland', '/mission', '/faith', '/volunteers', '/groups', '/events'];
     const isLightPage = lightPages.includes(location.pathname);
 
     const toggleSection = (section: string) => {
@@ -45,10 +45,10 @@ const Navbar: React.FC = () => {
                 <div className="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wide">
                     {/* Who We Are Dropdown */}
                     <div className="relative group">
-                        <a href="#" className="hover:text-brand-red transition-colors flex items-center gap-1">
+                        <button type="button" className="hover:text-brand-red transition-colors flex items-center gap-1 uppercase">
                             WHO WE ARE
-                        </a>
-                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0">
+                        </button>
+                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                             <div className="bg-brand-black/95 backdrop-blur-md border md:border-t-2 border-brand-red py-2 shadow-xl rounded-b-md text-white">
                                 <Link to="/mission" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Our Mission</Link>
                                 <Link to="/faith" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Our Statement of Faith</Link>
@@ -61,10 +61,10 @@ const Navbar: React.FC = () => {
 
                     {/* Get Connected Dropdown */}
                     <div className="relative group">
-                        <a href="#" className="hover:text-brand-red transition-colors flex items-center gap-1">
+                        <button type="button" className="hover:text-brand-red transition-colors flex items-center gap-1 uppercase">
                             GET CONNECTED
-                        </a>
-                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0">
+                        </button>
+                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                             <div className="bg-brand-black/95 backdrop-blur-md border md:border-t-2 border-brand-red py-2 shadow-xl rounded-b-md text-white">
                                 <Link to="/online" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Parkway Online</Link>
                                 <Link to="/groups" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Life Groups</Link>
@@ -78,10 +78,10 @@ const Navbar: React.FC = () => {
                     </div>
                     {/* Resources Dropdown */}
                     <div className="relative group">
-                        <a href="#" className="hover:text-brand-red transition-colors flex items-center gap-1">
+                        <button type="button" className="hover:text-brand-red transition-colors flex items-center gap-1 uppercase">
                             RESOURCES
-                        </a>
-                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0">
+                        </button>
+                        <div className="absolute top-full left-0 w-56 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 transform -translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                             <div className="bg-brand-black/95 backdrop-blur-md border md:border-t-2 border-brand-red py-2 shadow-xl rounded-b-md text-white">
                                 <Link to="/volunteers" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Volunteers</Link>
                                 <Link to="/groups" className="block px-6 py-3 hover:bg-brand-red/20 hover:text-brand-red transition-colors">Get Connected</Link>
@@ -91,17 +91,24 @@ const Navbar: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <button onClick={() => setIsGiveModalOpen(true)} className="hover:text-brand-red transition-colors font-semibold uppercase">GIVE</button>
-                    <Link to="/live">
-                        <button className="bg-brand-red px-6 py-2 rounded text-white font-bold hover:bg-red-700 transition-colors">
-                            LIVE
-                        </button>
+                    <button type="button" onClick={() => setIsGiveModalOpen(true)} className="hover:text-brand-red transition-colors font-semibold uppercase">GIVE</button>
+                    <Link
+                        to="/live"
+                        className="bg-brand-red px-6 py-2 rounded text-white font-bold hover:bg-sky-600 transition-colors inline-block"
+                    >
+                        LIVE
                     </Link>
                 </div>
 
                 {/* Mobile Menu Button */}
                 <div className="md:hidden">
-                    <button onClick={() => setIsOpen(!isOpen)} className={`${isScrolled || !isLightPage ? 'text-white' : 'text-brand-black'} hover:text-brand-red transition-colors`}>
+                    <button
+                        type="button"
+                        aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={isOpen}
+                        onClick={() => setIsOpen(!isOpen)}
+                        className={`${isScrolled || !isLightPage ? 'text-white' : 'text-brand-black'} hover:text-brand-red transition-colors`}
+                    >
                         {isOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
                 </div>
@@ -227,10 +234,12 @@ const Navbar: React.FC = () => {
                         >
                             GIVE
                         </button>
-                        <Link to="/live" className="w-3/4">
-                            <button className="bg-brand-red px-8 py-3 rounded text-white font-bold hover:bg-red-700 transition-colors w-full">
-                                LIVE
-                            </button>
+                        <Link
+                            to="/live"
+                            onClick={() => setIsOpen(false)}
+                            className="w-3/4 bg-brand-red px-8 py-3 rounded text-white font-bold hover:bg-sky-600 transition-colors text-center"
+                        >
+                            LIVE
                         </Link>
                     </motion.div>
                 )}

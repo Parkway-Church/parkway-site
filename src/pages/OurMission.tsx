@@ -109,6 +109,8 @@ const OurMission = () => {
                             <img
                                 src="/images/worship.webp"
                                 alt="Community worship"
+                                loading="lazy"
+                                decoding="async"
                                 className="object-cover w-full h-full"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
@@ -128,10 +130,11 @@ const OurMission = () => {
                                 Faith that’s alive. Love that’s real. People who care.
                             </p>
                             <div className="flex gap-4">
-                                <Link to="/faith">
-                                    <button className="bg-brand-red px-8 py-3 rounded font-bold hover:bg-white hover:text-brand-red transition-colors">
-                                        READ OUR BELIEFS
-                                    </button>
+                                <Link
+                                    to="/faith"
+                                    className="inline-block bg-brand-red text-white px-8 py-3 rounded font-bold hover:bg-sky-600 transition-colors"
+                                >
+                                    READ OUR BELIEFS
                                 </Link>
                             </div>
                         </motion.div>
@@ -209,10 +212,11 @@ const OurMission = () => {
                         <p className="text-white/80 text-lg max-w-2xl mx-auto mb-10">
                             The best way to understand our mission is to experience it. Join us this Sunday.
                         </p>
-                        <Link to="/events">
-                            <button className="bg-white text-brand-red px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors uppercase tracking-widest shadow-xl pointer-events-auto">
-                                Plan Your Visit
-                            </button>
+                        <Link
+                            to="/events"
+                            className="inline-block bg-white text-brand-red px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors uppercase tracking-widest shadow-xl pointer-events-auto"
+                        >
+                            Plan Your Visit
                         </Link>
                     </motion.div>
                 </div>

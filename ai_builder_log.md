@@ -6,13 +6,12 @@ This log serves as a record of recent changes, current architecture specificatio
 
 ## 🛠️ Current Tech Stack & System Specs
 * **Core Framework**: React 19 (`react` & `react-dom` `@^19.2.0`)
-* **Routing**: React Router v7 (`react-router-dom` `@^7.13.0`)
+* **Routing**: React Router v7 (`react-router-dom` `@^7.18.2`)
 * **Styling**: Tailwind CSS v3 (`tailwindcss` `@^3.4.17`), PostCSS, Autoprefixer
 * **Animations**: Framer Motion (`framer-motion` `@^12.29.2`)
 * **Icons**: Lucide React (`lucide-react` `@0.563.0`)
-* **Build Engine**: Vite (`vite` `@^7.2.4`) + TypeScript
+* **Build Engine**: Vite (`vite` `@^7.3.7`) + TypeScript
 * **Hosting**: Firebase Hosting (Project ID: `parkway-website-cb250`)
-* **CMS Config**: TinaCMS integration configuration
 
 ---
 
@@ -38,17 +37,17 @@ This log serves as a record of recent changes, current architecture specificatio
 ### 2. Summer Bash Event Image Configuration
 * **Files Modified**: 
   * `src/config/eventImages.ts` (Keyword mapping)
-  * `public/youthbash.PNG` (New image asset added)
+  * `public/youthbash.webp` (Compressed WebP image asset)
 * **Action**: Configured the specific event image call mapping for `"summer bash"`.
-* **Details**: Added `'summer bash': ['/youthbash.PNG']` at the very top of `keywordImageMap` in `src/config/eventImages.ts`. This ensures that when the title of an event fetched from the Google Calendar contains the phrase "summer bash", it dynamically displays the new `youthbash.PNG` image.
+* **Details**: Added `'summer bash': ['/youthbash.webp']` at the very top of `keywordImageMap` in `src/config/eventImages.ts`. This ensures that when the title of an event fetched from the Google Calendar contains the phrase "summer bash", it dynamically displays `youthbash.webp`.
 * **Migration Notes**: Keeping `'summer bash'` at the very top prevents it from matching more generic keywords (like `'youth'`) that are also defined in the map, preserving the generic `youth` image for general youth events.
 
 ### 3. Summer Camp Event Image Configuration
 * **Files Modified**: 
   * `src/config/eventImages.ts` (Keyword mapping)
-  * `public/summercamp.PNG` (New image asset added)
+  * `public/summercamp.webp` (Compressed WebP image asset)
 * **Action**: Configured the specific event image call mapping for `"summer camp"`.
-* **Details**: Added `'summer camp': ['/summercamp.PNG']` at the top of `keywordImageMap` in `src/config/eventImages.ts`. This ensures that when the title of an event fetched from the Google Calendar contains the phrase "summer camp", it dynamically displays the new `summercamp.PNG` image.
+* **Details**: Added `'summer camp': ['/summercamp.webp']` at the top of `keywordImageMap` in `src/config/eventImages.ts`. This ensures that when the title of an event fetched from the Google Calendar contains the phrase "summer camp", it dynamically displays `summercamp.webp`.
 
 ---
 
@@ -57,9 +56,8 @@ The application relies on external data sources. Ensure the following environmen
 
 | Variable Name | Purpose | Fallback / Behavior |
 | :--- | :--- | :--- |
-| `VITE_GOOGLE_CALENDAR_API_KEY` | Public Google Calendar API Key | Required for Events page calendar load. |
-| `VITE_FB_ACCESS_TOKEN` | Facebook Graph API access token | Required for Youth Events sync; falls back to static/mock data if empty. |
-| `VITE_FB_PAGE_ID` | Church/Youth Facebook Page ID | Used to fetch Facebook events automatically. |
+| `VITE_GOOGLE_CALENDAR_API_KEY` | Public Google Calendar API Key | Required for `/events`, `/upcoming-events`, and `/youth` live calendar events. |
+| `VITE_GOOGLE_BLOGGER_API_KEY` | Public Google Blogger API Key | Required for `/online` live blog posts; falls back to placeholder posts if empty. |
 
 ---
 

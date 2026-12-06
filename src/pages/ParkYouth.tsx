@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { youthEvents as staticEvents, type YouthEvent } from '../data/youthEvents';
 import { fetchUpcomingEvents, fetchSpecialEvent, type CalendarEvent, type GrapeBannerEvent } from '../services/calendarService';
@@ -16,46 +17,28 @@ const ParkYouth: React.FC = () => {
     useEffect(() => {
         const loadEvents = async () => {
             try {
-                // Fetch using the youth calendar ID from config, skip 14 days ahead
+                // Fetch using the youth calendar ID from config
                 const [fetchedEvents, youthSpecialEvent] = await Promise.all([
-                    fetchUpcomingEvents(3, calendarConfig.youthCalendarId, 14),
+                    fetchUpcomingEvents(3, calendarConfig.youthCalendarId, 0),
                     fetchSpecialEvent(calendarConfig.youthCalendarId)
                 ]);
                 setSpecialEvent(youthSpecialEvent);
 
                 if (fetchedEvents && fetchedEvents.length > 0) {
-                    // Intercept and update to Youth Night
                     const updatedEvents = fetchedEvents.map(event => {
                         const titleUpper = event.title.toUpperCase();
                         if (titleUpper.includes('YTH NIGHT') || titleUpper.includes('YTH CONNECT') || titleUpper.includes('YOUTH NIGHT') || titleUpper.includes('YOUTH CONNECT')) {
                             return {
                                 ...event,
                                 title: 'YOUTH NIGHT',
-                                description: 'Real conversations. Real faith. Real Community.',
+                                description: 'Real conversations. Real faith. Real community.',
                                 image: '/images/park_youth/yth_connect.jpg'
                             };
-                        } else if (titleUpper.includes('BEACH DAY') || titleUpper.includes('YOUTH RETREAT') || titleUpper.includes('RETREAT')) {
+                        } else if (titleUpper.includes('YOUTH RETREAT') || titleUpper.includes('RETREAT')) {
                             return {
                                 ...event,
-                                title: 'YOUTH RETREAT',
-                                description: 'Encounter God in a powerful way. Games - Worship - Bonfires - Late-night laughs - Life-changing moments',
-                                date: 'SEPT 4-7',
-                                image: '/images/park_youth/youth_retreat.png'
+                                image: '/images/park_youth/youth_retreat.webp'
                             };
-                        } else if (titleUpper.includes('SUMMER CAMP')) {
-                            return {
-                                ...event,
-                                title: "SUMMER CAMP '26",
-                                description: "Best week of your life. 7th grade to 10th grade",
-                                date: "JULY 5-10"
-                            };
-                        } else if (titleUpper.includes('YOUTH GROUP')) {
-                            if (event.date === 'JUN 7' || event.date === 'JUN 14') {
-                                return {
-                                    ...event,
-                                    description: 'After Worship - Meet at 11:30 am in Room 2'
-                                };
-                            }
                         }
                         return event;
                     });
@@ -87,7 +70,7 @@ const ParkYouth: React.FC = () => {
                     <div
                         className="w-full h-[120%] bg-repeat bg-center"
                         style={{
-                            backgroundImage: "url('/images/park_youth/sticker_bomb_bg.png')",
+                            backgroundImage: "url('/images/park_youth/sticker_bomb_bg.webp')",
                             backgroundSize: '800px'
                         }}
                     />
@@ -129,9 +112,9 @@ const ParkYouth: React.FC = () => {
 
                         <h2 className="font-graffiti text-5xl mb-6 text-neon-purple">WHO WE ARE</h2>
                         <p className="font-marker text-xl leading-relaxed">
-                            We are a chaotic, energetic, and Jesus-loving community.
+                            We are a bold, energetic, and Jesus-loving community.
                             We don't do boring. We do real.
-                            Come hang out, play games, and dive deep into what it means to follow Christ in a world that tries to chaotic.
+                            Come hang out, play games, and dive deep into what it means to follow Christ in a chaotic world.
                         </p>
                     </motion.div>
 
@@ -168,7 +151,7 @@ const ParkYouth: React.FC = () => {
                                 <div 
                                     className="absolute inset-0 opacity-10 pointer-events-none"
                                     style={{
-                                        backgroundImage: "url('/images/park_youth/sticker_bomb_bg.png')",
+                                        backgroundImage: "url('/images/park_youth/sticker_bomb_bg.webp')",
                                         backgroundSize: '400px'
                                     }}
                                 />
@@ -265,7 +248,7 @@ const ParkYouth: React.FC = () => {
                                 >
                                     <div className="absolute inset-0 bg-neon-purple/20 group-hover:bg-neon-purple/40 transition-colors pointer-events-none"></div>
                                     <div className="h-48 bg-gray-800 mb-4 flex items-center justify-center overflow-hidden relative">
-                                        <img src={event.image} alt={event.title} className="w-full h-full object-contain transition-all duration-500 hover:scale-105" />
+                                        <img src={event.image} alt={event.title} loading="lazy" decoding="async" className="w-full h-full object-contain transition-all duration-500 hover:scale-105" />
                                         {event.date && (
                                             <div className="absolute top-0 right-0 bg-neon-yellow text-black font-bold px-3 py-1 font-mono text-sm transform translate-x-1 -translate-y-1 rotate-3 border-2 border-black">
                                                 {event.date}
@@ -275,14 +258,23 @@ const ParkYouth: React.FC = () => {
                                     <div className="p-4 relative z-10 flex flex-col flex-grow">
                                         <h3 className="font-marker text-3xl text-neon-yellow mb-2 leading-none">{event.title}</h3>
                                         <p className="text-gray-300 mb-6 font-sans flex-grow">{event.description}</p>
-                                        <a
-                                            href={event.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-full py-3 bg-neon-pink text-black font-graffiti text-xl hover:bg-white transition-colors text-center inline-block"
-                                        >
-                                            {event.buttonText || 'REGISTER NOW'}
-                                        </a>
+                                        {event.link.startsWith('/') ? (
+                                            <Link
+                                                to={event.link}
+                                                className="w-full py-3 bg-neon-pink text-black font-graffiti text-xl hover:bg-white transition-colors text-center inline-block"
+                                            >
+                                                {event.buttonText || 'LEARN MORE'}
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                href={event.link}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full py-3 bg-neon-pink text-black font-graffiti text-xl hover:bg-white transition-colors text-center inline-block"
+                                            >
+                                                {event.buttonText || 'REGISTER NOW'}
+                                            </a>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))

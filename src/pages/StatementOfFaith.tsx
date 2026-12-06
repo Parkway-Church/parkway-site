@@ -116,10 +116,11 @@ const StatementOfFaith = () => {
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
                             We explore these truths every week in our services and Life Groups.
                         </p>
-                        <Link to="/events">
-                            <button className="bg-brand-red text-white py-3 px-8 rounded font-bold hover:bg-white hover:text-brand-red transition-colors">
-                                PLAN A VISIT
-                            </button>
+                        <Link
+                            to="/events"
+                            className="inline-block bg-brand-red text-white py-3 px-8 rounded font-bold hover:bg-sky-600 transition-colors"
+                        >
+                            PLAN A VISIT
                         </Link>
                     </motion.div>
                 </div>

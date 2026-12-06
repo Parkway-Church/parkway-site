@@ -46,6 +46,12 @@ const Gallery = () => {
                                 <img
                                     src={gallery.coverImage}
                                     alt={gallery.title}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={(e) => {
+                                        e.currentTarget.onerror = null;
+                                        e.currentTarget.src = '/images/worship.webp';
+                                    }}
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
 

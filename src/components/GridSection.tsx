@@ -19,6 +19,8 @@ const GridItemContent: React.FC<Omit<GridItemProps, 'delay'>> = ({ title, descri
             <img
                 src={image}
                 alt={title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:blur-[2px]"
             />
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>

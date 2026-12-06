@@ -30,17 +30,17 @@ const Footer: React.FC = () => {
                 {/* Brand / Contact Area */}
                 <div className="md:col-span-1 space-y-8">
                     <div>
-                        <a href="/" className="text-2xl font-bold tracking-tighter uppercase block mb-6">
+                        <Link to="/" className="text-2xl font-bold tracking-tighter uppercase block mb-6">
                             PARKWAY <span className="text-brand-red">CHRISTIAN</span> CHURCH
-                        </a>
+                        </Link>
                         <p className="text-gray-400 text-sm mb-6">
                             Come, Journey With Us
                         </p>
                         <div className="flex space-x-4">
-                            <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Facebook size={20} /></a>
-                            <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Instagram size={20} /></a>
-                            <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Youtube size={20} /></a>
-                            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><XIcon size={20} /></a>
+                            <a href={socialLinks.facebook} aria-label="Parkway Christian Church on Facebook" target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Facebook size={20} /></a>
+                            <a href={socialLinks.instagram} aria-label="Parkway Christian Church on Instagram" target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Instagram size={20} /></a>
+                            <a href={socialLinks.youtube} aria-label="Parkway Christian Church on YouTube" target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><Youtube size={20} /></a>
+                            <a href={socialLinks.twitter} aria-label="Parkway Christian Church on X" target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors"><XIcon size={20} /></a>
                         </div>
                     </div>
 

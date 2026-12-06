@@ -5,7 +5,7 @@ const KidsVisit: React.FC = () => {
     return (
         <div className="bg-white min-h-screen font-sans text-brand-black">
             {/* Hero Section */}
-            <section className="relative py-20 bg-blue-500 text-white overflow-hidden">
+            <section className="relative pt-32 pb-20 bg-blue-500 text-white overflow-hidden">
                 <div className="container mx-auto px-4 relative z-10 text-center">
                     <motion.h1 
                         initial={{ opacity: 0, y: 20 }}

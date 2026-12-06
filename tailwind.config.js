@@ -7,7 +7,8 @@ export default {
     theme: {
         extend: {
             colors: {
-                'brand-red': '#0EA5E9', // Light Blue (Sky 500)
+                'brand-red': '#0EA5E9', // Primary Sky Blue brand color (Sky 500)
+                'brand-blue': '#0EA5E9', // Alias for Sky Blue brand color
                 'brand-black': '#111111',
                 'neon-green': '#39FF14',
                 'neon-pink': '#FF10F0',

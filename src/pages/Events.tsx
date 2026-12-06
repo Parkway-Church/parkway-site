@@ -23,7 +23,7 @@ const Events = () => {
         const loadEvents = async () => {
             try {
                 const [fetchedEvents, grape] = await Promise.all([
-                    fetchUpcomingEvents(3, undefined, 14),
+                    fetchUpcomingEvents(3, undefined, 0),
                     fetchSpecialEvent(),
                 ]);
                 setEvents(fetchedEvents.length > 0 ? fetchedEvents : staticEvents.slice(0, 3));
@@ -108,6 +108,8 @@ const Events = () => {
                                         <img
                                             src={event.image}
                                             alt={event.title}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
                                         />
                                     </div>
@@ -116,14 +118,23 @@ const Events = () => {
                                         <h3 className="text-2xl font-bold text-brand-black mb-2 leading-tight">{event.title}</h3>
                                         <p className="text-gray-600 mb-6 flex-grow">{event.description}</p>
 
-                                        <a
-                                            href={event.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-block w-full py-3 bg-brand-black text-white text-center font-bold rounded-lg hover:bg-brand-red transition-colors uppercase tracking-wider"
-                                        >
-                                            {event.buttonText || 'Add to Calendar'}
-                                        </a>
+                                        {event.link.startsWith('/') ? (
+                                            <Link
+                                                to={event.link}
+                                                className="inline-block w-full py-3 bg-brand-black text-white text-center font-bold rounded-lg hover:bg-brand-red transition-colors uppercase tracking-wider"
+                                            >
+                                                {event.buttonText || 'Learn More'}
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                href={event.link}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-block w-full py-3 bg-brand-black text-white text-center font-bold rounded-lg hover:bg-brand-red transition-colors uppercase tracking-wider"
+                                            >
+                                                {event.buttonText || 'Add to Calendar'}
+                                            </a>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))

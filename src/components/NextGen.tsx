@@ -14,8 +14,10 @@ const NextGen: React.FC = () => {
                     <div className="flex flex-col items-center text-center">
                         <div className="w-full h-80 overflow-hidden mb-6 relative group">
                             <img
-                                src="/images/kids-fun-with-paint.png"
+                                src="/images/kids-fun-with-paint.webp"
                                 alt="Journey Kids"
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                         </div>
@@ -24,7 +26,7 @@ const NextGen: React.FC = () => {
                             Journey Kids is a safe and engaging space for your children to connect with Jesus.
                         </p>
                         <p className="text-gray-500 text-sm mb-6 max-w-md">
-                            Each Sunday at 10:15 am our preschool and elementary students are joyfully dismissed to their Sunday school classes while parents stay in service for the message.
+                            Each Sunday around 10:30 am our elementary students are joyfully dismissed to their Sunday school classes while parents stay in service for the message, with nursery and preschool care available.
                         </p>
                         <Link to="/kids" className="bg-brand-black text-white px-6 py-2 uppercase font-bold text-sm tracking-wider hover:bg-gray-800 transition-colors inline-block">
                             Find Out More
@@ -35,8 +37,10 @@ const NextGen: React.FC = () => {
                     <div className="flex flex-col items-center text-center">
                         <div className="w-full h-80 overflow-hidden mb-6 relative group">
                             <img
-                                src="/images/park_youth/sticker_bomb_bg.png"
+                                src="/images/park_youth/sticker_bomb_bg.webp"
                                 alt="The Park Youth"
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                         </div>

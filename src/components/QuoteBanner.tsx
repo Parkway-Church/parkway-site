@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { bibleQuotes, type BibleQuote } from '../data/bibleQuotes';
 
@@ -8,7 +9,7 @@ const QuoteBanner: React.FC = () => {
         return bibleQuotes[randomIndex];
     });
 
-    if (!quote) return null; // Or a loading skeleton if preferred
+    if (!quote) return null;
 
     return (
         <section className="relative h-96 w-full overflow-hidden flex items-center justify-center">
@@ -34,13 +35,18 @@ const QuoteBanner: React.FC = () => {
                     <span className="text-brand-red mt-2 block">{quote.reference}</span>
                 </motion.p>
 
-                <motion.button
+                <motion.div
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="bg-brand-red text-white font-bold py-3 px-8 rounded shadow-lg hover:bg-red-700 transition-colors uppercase tracking-wider"
+                    className="inline-block"
                 >
-                    Connect With Us
-                </motion.button>
+                    <Link
+                        to="/groups"
+                        className="inline-block bg-brand-red text-white font-bold py-3 px-8 rounded shadow-lg hover:bg-sky-600 transition-colors uppercase tracking-wider"
+                    >
+                        Connect With Us
+                    </Link>
+                </motion.div>
             </div>
         </section>
     );

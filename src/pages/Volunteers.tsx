@@ -47,6 +47,8 @@ const Volunteers = () => {
                                                 <img
                                                     src={team.imageUrl}
                                                     alt={team.name}
+                                                    loading="lazy"
+                                                    decoding="async"
                                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                                 />
                                             ) : (
@@ -77,7 +79,7 @@ const Volunteers = () => {
                                                     href="https://forms.gle/rRhLTGrddQUzugck8"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="inline-block bg-brand-red text-white py-3 px-8 rounded font-bold uppercase tracking-widest hover:bg-red-700 transition-colors shadow-lg"
+                                                    className="inline-block bg-brand-red text-white py-3 px-8 rounded font-bold uppercase tracking-widest hover:bg-sky-600 transition-colors shadow-lg"
                                                 >
                                                     Join This Team
                                                 </a>

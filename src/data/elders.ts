@@ -9,7 +9,7 @@ export const eldersData: Elder[] = [
     {
         id: '1',
         name: 'Fabian Wojcicchon',
-        quote: 'Faithfully answering God\'s call to serve and show Gods love to others.',
+        quote: 'Faithfully answering God\'s call to serve and show God\'s love to others.',
         imageUrl: '/images/elders/fabian-wojcicchon.jpg'
     },
     {

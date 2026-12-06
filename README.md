@@ -1,99 +1,51 @@
 # Parkway Christian Church - Website
 
-This is the repository for the frontend application of the Parkway Christian Church website. It is built as a modern, high-performance Single Page Application (SPA) designed to provide information about the church, live stream access, sermons, events, and giving.
+Frontend application for Parkway Christian Church (Davie, FL), built as a React + TypeScript Single Page Application (SPA) and deployed on Firebase Hosting (`parkway-website-cb250`).
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Framework**: [React 19](https://react.dev/)
-- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Build Tool**: [Vite 7](https://vite.dev/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Routing**: [React Router v7](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Routing**: [React Router v7](https://reactrouter.com/) (with route-level `React.lazy` code splitting)
+- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/) (Sky Blue `#0EA5E9` & `#111111` brand palette)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Content Management**: [TinaCMS](https://tina.io/)
-- **Hosting / Deployment**: Firebase (suggested by config files)
+- **Hosting & CI/CD**: Firebase Hosting + GitHub Actions (`.github/workflows/firebase-deploy.yml`)
 
-## 📦 Prerequisites
+## Getting Started
 
-Before you begin, ensure you have met the following requirements:
-*   You have installed **Node.js** (v18.0.0 or higher recommended).
-*   You have installed **npm** (comes with Node.js) or **yarn**.
-
-## 🛠️ Installation & Running Locally
-
-1. **Clone the repository** (if you haven't already).
-2. **Install dependencies**:
+1. **Install dependencies**:
    ```bash
    npm install
    ```
-3. **Set up Environment Variables**:
-   Create a `.env` file in the root directory based on `.env.example` (if it exists) and add your specific API keys. See the **Configuration & External Services** section below for the required keys.
-4. **Start the development server**:
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env` and set your Google API keys:
+   - `VITE_GOOGLE_CALENDAR_API_KEY`: Google Calendar API v3 key (used on `/events`, `/upcoming-events`, and `/youth`).
+   - `VITE_GOOGLE_BLOGGER_API_KEY`: Google Blogger API v3 key (used on `/online`).
+3. **Start the development server**:
    ```bash
    npm run dev
    ```
-   The application will be available at `http://localhost:5173`.
 
-## 📂 Project Structure
-
-A brief overview of the `src/` directory:
+## Project Structure
 
 ```text
 src/
-├── components/   # Reusable UI components (Navbar, Footer, Buttons, Modals)
-├── config/       # Configuration setup for third-party APIs (Blogger, Calendar)
-├── data/         # Static content and mock data (Leadership profiles, quotes, etc.)
-├── pages/        # Top-level route components representing full pages (Home, Giving, Youth, etc.)
-├── services/     # API service functions (e.g., fetching Facebook events)
-├── App.tsx       # Main component handling routes
-├── main.tsx      # Entry point of the application
-└── index.css     # Global Tailwind imports and custom base styles
+├── assets/       # Bundled event category fallback images
+├── components/   # Shared UI components (Navbar, Footer, Hero, GiveModal, etc.)
+├── config/       # Calendar, Blogger, Giving, and Event Image configurations
+├── data/         # Structured content (Leadership, Elders, Life Groups, Galleries, etc.)
+├── pages/        # Route-level page components
+├── services/     # Google Calendar API fetching and HTML/URL sanitization
+├── utils/        # Google Calendar template link utilities
+├── App.tsx       # Application router with lazy-loaded routes
+└── main.tsx      # Entry point
 ```
 
-## 🔌 Configuration & External Services
-
-The application integrates with several external APIs to keep content fresh without a complex backend.
-
-### 1. Facebook Events (Youth Events)
-The site fetches events directly from a Facebook Page using the Facebook Graph API.
-*   **Location**: `src/services/facebook.ts`
-*   **Requirements**: Requires `VITE_FB_ACCESS_TOKEN` and `VITE_FB_PAGE_ID` environment variables. If these are not provided, it falls back to empty/mock data.
-
-### 2. Google Calendar Integration
-Used to pull in holistic church events.
-*   **Location**: `src/config/calendar.ts`
-*   **Setup**: Replace the `calendarId` in this file with your official public Google Calendar ID (currently pointing to `info@parkwaychristianchurch.org`).
-
-### 3. Blogger API
-The application can pull live blog posts using the Blogger API v3.
-*   **Location**: `src/config/blogger.ts`
-*   **Setup**: For this to work, you must generate a Google Cloud API Key with Blogger API v3 enabled and provide your `blogId`. Update the config object in the file.
-
-### 4. TinaCMS
-Used to enable visual, on-page content editing for non-technical users.
-*   **Location**: `tina/` directory.
-*   **Running Tina Locally**: Usually requires running `npx tina dev` alongside your Vite server if configured, which launches a local GraphQL server for content editing. 
-
-## 🏗️ Building for Production
-
-To create a production-ready build:
+## Build & Deployment
 
 ```bash
+npm run lint
 npm run build
+npx firebase deploy --only hosting
 ```
-This will generate optimized static assets in the `dist/` folder.
-
-To preview the production build locally:
-```bash
-npm run preview
-```
-
-## 🚀 Deployment
-
-This project contains Firebase configuration files (`firebase.json`, `.firebaserc`).
-To deploy to Firebase Hosting:
-
-1. Install Firebase CLI (if not already installed): `npm install -g firebase-tools`
-2. Log in to Firebase: `firebase login`
-3. Build the project: `npm run build`
-4. Deploy: `firebase deploy`

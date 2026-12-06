@@ -14,7 +14,7 @@ export const leadershipData: Leader[] = [
         id: '1',
         name: "Rev. Esther Valdes",
         role: "Senior Minister",
-        bio: "Rev. Esther Valdes has faithfully served in the Disciples of Christ denomination for over 20 years. Her spiritual journey began as a preteen when she accepted Jesus and developed a passion for ministry. She has overcome personal challenges with faith, raising her three children as a single mother while pursuing her education, including a Bachelor’s Degree in Psychology, a Master of Divinity from Indiana Wesleyan University, and is currently pursuing her Doctoral degree at Lexington Theological Seminary. In 2019, Rev. Valdes joined Parkway Christian Church as Associate Minister, bringing creativity, excellence, and a welcoming spirit. She was ordained in 2021 and worked alongside Dr. Rev. Charlie Wallace to guide the church through transitions and the challenges of the pandemic.In December 2024, Rev. Valdes was called as the Senior Minister of Parkway Christian Church. She looks forward to leading the congregation with vision, faith, and unity, encouraging others to deepen their relationship with Christ and embrace Gods plans for the future.",
+        bio: "Rev. Esther Valdes has faithfully served in the Disciples of Christ denomination for over 20 years. Her spiritual journey began as a preteen when she accepted Jesus and developed a passion for ministry. She has overcome personal challenges with faith, raising her three children as a single mother while pursuing her education, including a Bachelor’s Degree in Psychology, a Master of Divinity from Indiana Wesleyan University, and is currently pursuing her Doctoral degree at Lexington Theological Seminary. In 2019, Rev. Valdes joined Parkway Christian Church as Associate Minister, bringing creativity, excellence, and a welcoming spirit. She was ordained in 2021 and worked alongside Dr. Rev. Charlie Wallace to guide the church through transitions and the challenges of the pandemic. In December 2024, Rev. Valdes was called as the Senior Minister of Parkway Christian Church. She looks forward to leading the congregation with vision, faith, and unity, encouraging others to deepen their relationship with Christ and embrace God's plans for the future.",
         imageUrl: "/images/leadership/pastor_esther.jpg",
         imagePosition: "object-[center_15%]"
     },
@@ -30,14 +30,14 @@ export const leadershipData: Leader[] = [
         id: '3',
         name: "Christian Torres",
         role: "Youth Group Leader & Assistant Worship Leader",
-        bio: "Christian Hernandez is passionate about equipping students with the necessary tools to live a life dedicated to Jesus. Christian loves helping students grow in their relationship with Christ and to see them share that with others. Christian is currently working to finish his Bachelor’s in Psychology. He has experience working in other youth ministries and youth programs, which have led him to commit to God’s calling for him to work with students. 1 Timothy 4:12",
+        bio: "Christian Torres is passionate about equipping students with the necessary tools to live a life dedicated to Jesus. Christian loves helping students grow in their relationship with Christ and to see them share that with others. Christian is currently working to finish his Bachelor’s in Psychology. He has experience working in other youth ministries and youth programs, which have led him to commit to God’s calling for him to work with students. 1 Timothy 4:12",
         imageUrl: "/images/leadership/Christian.jpg"
     },
     {
         id: '4',
         name: "Letty Aviles",
         role: "Administrative Assistant",
-        bio: "For more than 30 years, Letty worked in the banking industry in the Finance Department, as Manager of Regulatory Reports in Puerto Rico. Letty and her husband Fernando were members of the Disciples Church of Buena Vista, PR were they served and participated in the various events and life groups. In December 2017 they decided to move to Florida, after Hurricane Maria.  They have been married for 37 years and have two daughters and four grandchildren. When Letty and Fernando came to Florida they were searching for a Disciples of Christ congregation and found Parkway Christian Church and Schools. Letty felt the call from God to serve as a volunteer secretary in Parkway on June 2022. In the short time she assisted our congregation as the volunteer secretary, Parkway recognized her excellent organizational skills and work ethics and became our official Administrative Assistant on July 28, 2022.",
+        bio: "For more than 30 years, Letty worked in the banking industry in the Finance Department, as Manager of Regulatory Reports in Puerto Rico. Letty and her husband Fernando were members of the Disciples Church of Buena Vista, PR where they served and participated in the various events and life groups. In December 2017 they decided to move to Florida, after Hurricane Maria.  They have been married for 37 years and have two daughters and four grandchildren. When Letty and Fernando came to Florida they were searching for a Disciples of Christ congregation and found Parkway Christian Church and Schools. Letty felt the call from God to serve as a volunteer secretary in Parkway on June 2022. In the short time she assisted our congregation as the volunteer secretary, Parkway recognized her excellent organizational skills and work ethics and became our official Administrative Assistant on July 28, 2022.",
         imageUrl: "/images/leadership/Letty.jpg"
     },
     {
@@ -53,6 +53,6 @@ export const leadershipData: Leader[] = [
         role: "Media Production Manager",
         bio: "With over two decades of experience in live event production, audiovisual systems, and cinema, Samuel Castro brings a heart for excellence and worship to our production team. As the founder of Voxel Frame Media and a seasoned visual storyteller, Sam specializes in translating technical precision into meaningful, distraction-free worship environments. Whether designing complex stage visual flows, optimizing broadcast video systems, or crafting intentional cinematic moments, his goal is simple: using creative and technical craft to serve the local church and amplify the message of hope.",
         imageUrl: "/images/leadership/Sam.jpg",
-        imagePosition: "object-top"
+        imagePosition: "object-center"
     }
 ];

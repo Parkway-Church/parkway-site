@@ -9,7 +9,7 @@ const JourneyLand: React.FC = () => {
             <section className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
                 {/* Paint Splatter Backgrounds */}
                 <div className="absolute inset-0 z-0 opacity-100">
-                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="absolute top-[-20%] left-[-20%] w-[80vw] h-[80vw] fill-red-500 mix-blend-multiply opacity-60 animate-pulse">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="absolute top-[-20%] left-[-20%] w-[80vw] h-[80vw] fill-sky-400 mix-blend-multiply opacity-60 animate-pulse">
                         <path d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,79.6,-46.3C87.4,-33.5,90.1,-18,88.4,-3.3C86.7,11.4,80.7,25.3,71.8,37.3C62.9,49.3,51.1,59.3,37.8,66.8C24.5,74.3,9.7,79.3,-4.2,86.6C-18.1,93.9,-31.1,103.5,-42.6,99.2C-54.1,94.9,-64,76.7,-71,60.1C-78,43.5,-82.1,28.5,-80.6,14.6C-79.1,0.7,-72,-12.1,-63.5,-22.9C-55,-33.7,-45.1,-42.5,-34.2,-51.2C-23.3,-59.9,-11.5,-68.5,1.7,-71.4C14.9,-74.3,29.8,-71.5,44.7,-76.4Z" transform="translate(100 100)" />
                     </svg>
                     <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] fill-yellow-400 mix-blend-multiply opacity-60">
@@ -60,6 +60,8 @@ const JourneyLand: React.FC = () => {
                         <img
                             src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
                             alt="Kids painting"
+                            loading="lazy"
+                            decoding="async"
                             className="relative w-full h-[400px] object-cover rounded-[2rem] border-[8px] border-white shadow-xl"
                         />
                     </motion.div>
@@ -78,7 +80,7 @@ const JourneyLand: React.FC = () => {
                             Big fun. Big faith. Little hands.<br /> Journey Land at Parkway Christian Church is where kids learn about God through movement, creativity, and joy because messy moments often make the best memories.
                         </p>
                         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                            <span className="bg-red-200 text-red-700 px-4 py-2 rounded-full font-bold font-marker text-lg border-2 border-red-300 rotate-2">Crafts</span>
+                            <span className="bg-sky-200 text-sky-700 px-4 py-2 rounded-full font-bold font-marker text-lg border-2 border-sky-300 rotate-2">Crafts</span>
                             <span className="bg-blue-200 text-blue-700 px-4 py-2 rounded-full font-bold font-marker text-lg border-2 border-blue-300 -rotate-3">Music</span>
                             <span className="bg-green-200 text-green-700 px-4 py-2 rounded-full font-bold font-marker text-lg border-2 border-green-300 rotate-1">Stories</span>
                         </div>

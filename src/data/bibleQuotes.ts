@@ -13,7 +13,7 @@ export const bibleQuotes: BibleQuote[] = [
         reference: "PROVERBS 3:5"
     },
     {
-        text: "For I know the plans I have for you,” declares the LORD, “plans to prosper you and not to harm you, plans to give you hope and a future.",
+        text: "“For I know the plans I have for you,” declares the LORD, “plans to prosper you and not to harm you, plans to give you hope and a future.”",
         reference: "JEREMIAH 29:11"
     },
     {

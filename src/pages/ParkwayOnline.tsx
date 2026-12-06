@@ -170,9 +170,13 @@ const ParkwayOnline: React.FC = () => {
                                         </div>
 
                                         <h2 className="text-2xl font-bold text-gray-900 mb-3 line-clamp-2 hover:text-brand-red transition-colors">
-                                            <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-                                                {post.title}
-                                            </a>
+                                            {safeUrl !== '#' ? (
+                                                <a href={safeUrl} target="_blank" rel="noopener noreferrer">
+                                                    {post.title}
+                                                </a>
+                                            ) : (
+                                                <span>{post.title}</span>
+                                            )}
                                         </h2>
 
                                         <div className="text-gray-600 mb-4 line-clamp-4 leading-relaxed">
@@ -188,15 +192,17 @@ const ParkwayOnline: React.FC = () => {
                                             <span className="text-sm font-medium text-gray-700">{post.author.displayName}</span>
                                         </div>
 
-                                        <a
-                                            href={safeUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center text-brand-red hover:text-red-700 font-semibold text-sm group"
-                                        >
-                                            Read Full Post
-                                            <ExternalLink size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
-                                        </a>
+                                        {safeUrl !== '#' && (
+                                            <a
+                                                href={safeUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center text-brand-red hover:text-sky-600 font-semibold text-sm group"
+                                            >
+                                                Read Full Post
+                                                <ExternalLink size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
+                                            </a>
+                                        )}
                                     </div>
                                 </motion.article>
                             );
